@@ -30,9 +30,25 @@
   let questions = [];      // built per round
   let locked = false;      // ignore clicks during feedback
 
+  // Pick a wrong Q2 answer that never contradicts the correct one.
+  // The generic "Galaxy" is a superset of the three galaxy subtypes,
+  // so it must not be offered opposite a subtype (a Spiral Galaxy IS a
+  // galaxy) nor a subtype opposite the generic (the image might be that
+  // subtype). Distinct subtypes are mutually exclusive, so pairing them
+  // is fine and makes a good question.
+  function wrongTypeFor(o) {
+    let pool = typeKeys.filter(k => k !== o.type);
+    if (o.type === 'galaxy') {
+      pool = pool.filter(k => !CL_GALAXY_SUBTYPES.includes(k));
+    } else if (CL_GALAXY_SUBTYPES.includes(o.type)) {
+      pool = pool.filter(k => k !== 'galaxy');
+    }
+    return pick(pool);
+  }
+
   // Build the three questions for the current object
   function buildQuestions(o) {
-    const wrongType  = other(typeKeys, o.type);
+    const wrongType  = wrongTypeFor(o);
     const wrongInstr = other(instrKeys, o.instr);
     return [
       {
