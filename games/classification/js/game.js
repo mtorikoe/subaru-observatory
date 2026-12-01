@@ -77,15 +77,41 @@
     return qs;
   }
 
-  // Prefer an object the player has not yet collected
+  // Prefer an object the player has not yet collected, and balance the
+  // selection by instrument. The catalog holds many more HSC pictures than
+  // anything else, so a plain random pick would show HSC almost every time
+  // and the instrument answer would always be "HSC". Instead we pick an
+  // instrument group first — each group equally likely whether it holds 30
+  // pictures or 1 — then a random picture within it, so the player actually
+  // has to think. Pictures with no listed instrument form their own group.
   function nextObject() {
     const have = window.SubaruCollection.get('classification');
-    const poolAll = CL_CATALOG;
-    const fresh = poolAll.filter(o => !have.includes(o.id));
-    const from = fresh.length ? fresh : poolAll;
-    // Avoid immediately repeating the same image
-    const avoid = obj ? from.filter(o => o.id !== obj.id) : from;
-    return pick(avoid.length ? avoid : from);
+    const fresh = CL_CATALOG.filter(o => !have.includes(o.id));
+    let from = fresh.length ? fresh : CL_CATALOG;
+    // Avoid immediately repeating the same image (unless it is the only one)
+    if (obj) {
+      const noRepeat = from.filter(o => o.id !== obj.id);
+      if (noRepeat.length) from = noRepeat;
+    }
+    // Group the candidates by instrument, pick a group, then a picture.
+    const groups = {};
+    from.forEach(o => {
+      const k = o.instr || 'none';
+      (groups[k] = groups[k] || []).push(o);
+    });
+    const keys = Object.keys(groups);
+    // Weighted group pick: weight = (group size) ** GROUP_BIAS. Bigger
+    // groups (HSC) come up more often, but heavily dampened — 0 would make
+    // every instrument equally likely (HSC ~11%, but its 34 pictures become
+    // slow to collect), 1 would be raw count (HSC ~68%, drowning the rest).
+    // 0.4 keeps HSC around 30% of rounds — common enough that its pictures
+    // stay collectable, rare enough that the player must still think.
+    const GROUP_BIAS = 0.4;
+    const weights = keys.map(k => Math.pow(groups[k].length, GROUP_BIAS));
+    let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+    let gi = 0;
+    while (gi < keys.length - 1 && (r -= weights[gi]) >= 0) gi++;
+    return pick(groups[keys[gi]]);
   }
 
   // ── Rendering ──
