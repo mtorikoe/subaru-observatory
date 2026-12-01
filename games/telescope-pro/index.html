@@ -27,8 +27,8 @@
         <button data-size="lg" onclick="setFontSize('lg')">A</button>
       </div>
       <div id="score-display" class="uh-score-box">Score: 0 | Revealed: 0</div>
-      <!-- Firebase のサインイン/アウト。SDK か設定が無いときは JS が隠す -->
-      <button id="uh-auth-btn" class="uh-auth-btn" type="button" style="display:none">Sign in</button>
+      <!-- Sign-in lives on the Home page now. Firebase still loads below so a
+           signed-in player's progress keeps syncing (auth state is shared). -->
     </div>
   </header>
 

@@ -48,7 +48,7 @@
     { name: 'Exoplanet', img: '../../assets/star-pic/exoplanet/super-jupiter.jpg',
       desc: 'A planet that circles a different star, far outside our Solar System.' },
     { name: 'Star-forming region', img: '../../assets/star-pic/nebula/orion.jpg',
-      desc: 'A giant cloud of gas and dust drifting in space, glowing in pink and blue. Deep inside, gravity slowly pulls the gas into dense clumps until they grow hot enough to switch on as brand-new stars.' }, // TODO: supernova-remnant(カニ),dark nebula
+      desc: 'A giant cloud of gas and dust, glowing in pink and blue. Gravity slowly pulls the gas into dense clumps until they grow hot enough to switch on as brand-new stars.' }, // TODO: supernova-remnant(カニ),dark nebula
     { name: 'Star Cluster', img: '../../assets/star-pic/cluster/palomar3.jpg',
       desc: 'A big group of stars that were born together and travel as a bunch.' },
     { name: 'Comet', img: '../../assets/star-pic/comet/ison.jpg',

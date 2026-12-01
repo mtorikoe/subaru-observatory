@@ -340,12 +340,93 @@ footer {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* ── ACCOUNT / SIGN-IN (Firebase) ──
+   The button sits at the right of the nav. The sign-in window is injected by
+   js/firebase-sync.js (shared with the games) and reuses the .reward-* /
+   .auth-* class names, so it is styled here for the home page's dark look. */
+.site-auth-btn {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-shadow: 0 1px 6px #000;
+  transition: color .2s;
+}
+.site-auth-btn:hover { color: var(--accent); }
+.site-auth-btn:focus-visible { outline: none; color: var(--accent); }
+
+#uh-auth-modal.reward-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(7, 7, 11, 0.72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+}
+#uh-auth-modal .reward-box {
+  position: relative;
+  background: rgba(20, 20, 26, 0.97);
+  border: 1px solid var(--border); border-radius: 10px;
+  padding: 30px 30px 26px; width: 100%; max-width: 360px;
+  display: flex; flex-direction: column; gap: 14px; text-align: left;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+}
+#uh-auth-modal .reward-title { font-size: 20px; color: var(--text); letter-spacing: .02em; }
+#uh-auth-modal .details-close {
+  position: absolute; top: 10px; right: 14px;
+  background: none; border: none; font-size: 22px; line-height: 1;
+  color: var(--muted); cursor: pointer; padding: 2px 6px; border-radius: 4px;
+  font-family: inherit; transition: color .15s, background .15s;
+}
+#uh-auth-modal .details-close:hover { color: #ff8f8f; background: rgba(255, 80, 80, .1); }
+#uh-auth-modal .uh-auth-google {
+  width: 100%; padding: 11px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 5px;
+  background: #fff; color: #1b1b1f;
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  transition: border-color .15s;
+}
+#uh-auth-modal .uh-auth-google:hover { border-color: var(--accent); }
+#uh-auth-modal .auth-or {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: .1em;
+}
+#uh-auth-modal .auth-or::before, #uh-auth-modal .auth-or::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+#uh-auth-modal .auth-input {
+  width: 100%; padding: 10px 12px; border-radius: 5px;
+  border: 1px solid var(--border); background: rgba(255, 255, 255, .06); color: var(--text);
+  font-family: inherit; font-size: 14px;
+}
+#uh-auth-modal .auth-input::placeholder { color: var(--dim); }
+#uh-auth-modal .auth-input:focus { outline: none; border-color: var(--accent); }
+#uh-auth-modal .auth-error { color: #ff8f8f; font-size: 12px; font-weight: 600; min-height: 1.1em; }
+#uh-auth-modal .reward-btns { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+#uh-auth-modal .reward-btn {
+  padding: 9px 20px; border-radius: 5px; font-size: 13px; font-weight: 700; cursor: pointer;
+  border: 1px solid var(--border); background: transparent; color: var(--muted);
+  font-family: inherit; transition: all .2s;
+}
+#uh-auth-modal .reward-btn:hover { border-color: var(--accent); color: var(--accent); }
+#uh-auth-modal .reward-btn.primary { background: var(--accent); color: #07070b; border-color: var(--accent); }
+#uh-auth-modal .reward-btn.primary:hover { filter: brightness(1.08); }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="logo">SubaruTelescope</div>
+  <!-- Firebase sign-in / account. Hidden until firebase-sync.js confirms the
+       config + SDK are available. Signing in here also signs you in to the
+       games, where progress is saved. (js/firebase-sync.js finds it by id.) -->
+  <button id="uh-auth-btn" class="site-auth-btn" type="button" style="display:none">Sign in</button>
 </nav>
 
 <main>
@@ -555,6 +636,13 @@ const MINIGAME_URL = 'games/minigames/index.html';
   }, true);
 })();
 </script>
+
+<!-- Firebase sign-in (optional). The config is a classic script; the SDK is used
+     from a module. Auth state is shared with the games, so signing in here keeps
+     you signed in there and lets Universe Hunting save your progress. The game
+     still loads these too, so an already-signed-in player syncs without a button. -->
+<script src="games/telescope-pro/js/firebase-config.js"></script>
+<script type="module" src="games/telescope-pro/js/firebase-sync.js"></script>
 
 </body>
 </html>
