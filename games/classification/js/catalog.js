@@ -25,15 +25,23 @@
 const CL_BANDS = ['Optical', 'Infrared'];
 
 const CL_TYPES = {
-  galaxy:     'Galaxy',
+  galaxy:     'Galaxy',            // generic — field/survey images & mixed pairs
+  galaxyE:    'Elliptical Galaxy',
+  galaxyS:    'Spiral Galaxy',
+  galaxyIrr:  'Irregular Galaxy',
   exoplanet:  'Exoplanet',
   comet:      'Comet',
-  nebula:     'Nebula',
+  nebula:     'Star-forming region',
   cluster:    'Star Cluster',
   planet:     'Planet',
   star:       'Star',
   disk:       'Protoplanetary Disk',
 };
+
+// Galaxy-family keys, used by the engine to avoid contradictory
+// answer pairs (e.g. the generic "Galaxy" opposite "Spiral Galaxy").
+const CL_GALAXY_SUBTYPES = ['galaxyE', 'galaxyS', 'galaxyIrr'];
+const CL_GALAXY_KEYS = ['galaxy', ...CL_GALAXY_SUBTYPES];
 
 const CL_INSTRUMENTS = {
   hsc:          'HSC',
@@ -56,37 +64,40 @@ const CL_INSTRUMENTS = {
 */
 const CL_CATALOG = [
   // ── HSC galaxies (optical) ──────────────────────────────
-  { id:'ngc7783',      name:'Interacting Galaxies Arp 323 (NGC 7783)', band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc7332-7339', name:'Edge-on Galaxy Pair NGC 7332 & NGC 7339', band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc4996',      name:'Lenticular Galaxy NGC 4996',              band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'m77',          name:'Active Galaxy M77',                       band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc3504-3512', name:'Galaxy Pair NGC 3504 & NGC 3512',         band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc4045',      name:'Spiral Galaxy NGC 4045',                  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'m82',          name:'Starburst Galaxy M82',                    band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc7458',      name:'Elliptical Galaxy NGC 7458',              band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc941',       name:'Intermediate Spiral Galaxy NGC 941',      band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc4273',      name:'Barred Spiral Galaxy NGC 4274 & Others',  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ic1010',       name:'Barred Spiral Galaxy IC 1010',            band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc5301',      name:'Spiral Galaxy NGC 5301',                  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc5211',      name:'Spiral Galaxy NGC 5211',                  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc7537-7541', name:'Spiral Galaxy NGC 7537 & NGC 7541',       band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc958',       name:'Spiral Galaxy NGC 958',                   band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc748',       name:'Spiral Galaxy NGC 748',                   band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc4030',      name:'Spiral Galaxy NGC 4030',                  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'cosmos',       name:'Deep Imaging of the COSMOS Field',        band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'sdssj0232',    name:'SDSS J0232.8-0323',                       band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc474',       name:'Interacting Galaxy NGC 474',              band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc5257-5258', name:'Interacting Galaxies NGC 5257 & NGC 5258',band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc4123',      name:'Barred Spiral Galaxy NGC 4123',           band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc660',       name:'Polar Ring Galaxy NGC 660',               band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc5366',      name:'Interacting Galaxies NGC 5366 & PGC 49574',band:'Optical', type:'galaxy', instr:'hsc' },
-  { id:'ngc521',       name:'Spiral Galaxy NGC 521',                   band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc3312-3314', name:'Jellyfish Galaxies NGC 3312 & NGC 3314',  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc4631-4656', name:'Whale Galaxy (NGC 4631) & Hockey Stick',  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'jo204',        name:'Jellyfish Galaxy JO204',                  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ugc9326-9327', name:'Jellyfish Galaxy UGC 9326 & UGC 9327',    band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'ngc6822',      name:'Irregular Galaxy NGC 6822',               band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'kkr25',        name:'Dwarf Galaxy KKR 25',                     band:'Optical',  type:'galaxy', instr:'hsc' },
+  // Galaxy type keys: galaxyS (spiral), galaxyE (elliptical/lenticular),
+  // galaxyIrr (irregular/dwarf). Generic 'galaxy' is kept for survey
+  // fields and mixed-type interacting pairs that have no single answer.
+  { id:'ngc7783',      name:'Interacting Galaxies Arp 323 (NGC 7783)', band:'Optical',  type:'galaxy',    instr:'hsc' },
+  { id:'ngc7332-7339', name:'Edge-on Galaxy Pair NGC 7332 & NGC 7339', band:'Optical',  type:'galaxy',    instr:'hsc' },
+  { id:'ngc4996',      name:'Lenticular Galaxy NGC 4996',              band:'Optical',  type:'galaxyE',   instr:'hsc' },
+  { id:'m77',          name:'Active Galaxy M77',                       band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc3504-3512', name:'Galaxy Pair NGC 3504 & NGC 3512',         band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc4045',      name:'Spiral Galaxy NGC 4045',                  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'m82',          name:'Starburst Galaxy M82',                    band:'Optical',  type:'galaxy',    instr:'hsc' },
+  { id:'ngc7458',      name:'Elliptical Galaxy NGC 7458',              band:'Optical',  type:'galaxyE',   instr:'hsc' },
+  { id:'ngc941',       name:'Intermediate Spiral Galaxy NGC 941',      band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc4273',      name:'Barred Spiral Galaxy NGC 4274 & Others',  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ic1010',       name:'Barred Spiral Galaxy IC 1010',            band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc5301',      name:'Spiral Galaxy NGC 5301',                  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc5211',      name:'Spiral Galaxy NGC 5211',                  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc7537-7541', name:'Spiral Galaxy NGC 7537 & NGC 7541',       band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc958',       name:'Spiral Galaxy NGC 958',                   band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc748',       name:'Spiral Galaxy NGC 748',                   band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc4030',      name:'Spiral Galaxy NGC 4030',                  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'cosmos',       name:'Deep Imaging of the COSMOS Field',        band:'Optical',  type:'galaxy',    instr:'hsc' },
+  { id:'sdssj0232',    name:'SDSS J0232.8-0323',                       band:'Optical',  type:'galaxy',    instr:'hsc' },
+  { id:'ngc474',       name:'Interacting Galaxy NGC 474',              band:'Optical',  type:'galaxyE',   instr:'hsc' },
+  { id:'ngc5257-5258', name:'Interacting Galaxies NGC 5257 & NGC 5258',band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc4123',      name:'Barred Spiral Galaxy NGC 4123',           band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc660',       name:'Polar Ring Galaxy NGC 660',               band:'Optical',  type:'galaxy',    instr:'hsc' },
+  { id:'ngc5366',      name:'Interacting Galaxies NGC 5366 & PGC 49574',band:'Optical', type:'galaxy',    instr:'hsc' },
+  { id:'ngc521',       name:'Spiral Galaxy NGC 521',                   band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc3312-3314', name:'Jellyfish Galaxies NGC 3312 & NGC 3314',  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc4631-4656', name:'Whale Galaxy (NGC 4631) & Hockey Stick',  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'jo204',        name:'Jellyfish Galaxy JO204',                  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ugc9326-9327', name:'Jellyfish Galaxy UGC 9326 & UGC 9327',    band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  { id:'ngc6822',      name:'Irregular Galaxy NGC 6822',               band:'Optical',  type:'galaxyIrr', instr:'hsc' },
+  { id:'kkr25',        name:'Dwarf Galaxy KKR 25',                     band:'Optical',  type:'galaxyIrr', instr:'hsc' },
 
   // ── HSC — other object types (optical) ──────────────────
   { id:'palomar3',     name:'Globular Cluster Palomar 3',              band:'Optical',  type:'cluster',instr:'hsc' },
@@ -98,7 +109,7 @@ const CL_CATALOG = [
 
   // ── MOIRCS (infrared) ───────────────────────────────────
   { id:'sh2-209',      name:'Star-forming Region Sh 2-209',            band:'Infrared', type:'nebula', instr:'moircs' },
-  { id:'ngc3521',      name:'Spiral Galaxy NGC 3521',                  band:'Infrared', type:'galaxy', instr:'moircs' },
+  { id:'ngc3521',      name:'Spiral Galaxy NGC 3521',                  band:'Infrared', type:'galaxyS', instr:'moircs' },
 
   // ── IRCS / IRCS + AO188 (infrared) ──────────────────────
   { id:'jupiter-ganymede', name:'Jupiter and Ganymede',               band:'Infrared', type:'planet', instr:'ircs+ao188' },

@@ -37,14 +37,18 @@
 
   /* ── Lesson 2 : kinds of objects ───────────────────────── */
   const OBJECTS = [
-    { name: 'Galaxy', img: '../classification/img/ngc7783.jpg',
-      desc: 'A huge family of billions of stars, gas, and dust floating together in space.' },
+    { name: 'Spiral Galaxy', img: '../../assets/star-pic/galaxy/m51.jpg',
+      desc: 'A flat, spinning disk of billions of stars with bright arms that curl out from a glowing centre, like a pinwheel. New stars are born along the arms. Our own Milky Way is a spiral galaxy.' },
+    { name: 'Elliptical Galaxy', img: '../classification/img/ngc7458.jpg',
+      desc: 'A smooth, rounded galaxy shaped like a ball or an egg, with no arms. It is packed with old, reddish stars and has used up almost all of its gas, so very few new stars are being born.' },
+    { name: 'Irregular Galaxy', img: '../classification/img/ngc6822.jpg',
+      desc: 'A galaxy with no neat shape at all. Its stars and glowing clouds of gas are scattered in a lumpy, uneven blob, often because the pull of a passing galaxy has tugged it out of shape.' },
     { name: 'Star', img: '../classification/img/hatp7.jpg',
       desc: 'A giant ball of hot, glowing gas, just like our Sun but much farther away.' },
     { name: 'Exoplanet', img: '../../assets/star-pic/exoplanet/super-jupiter.jpg',
       desc: 'A planet that circles a different star, far outside our Solar System.' },
-    { name: 'Nebula', img: '../../assets/star-pic/nebula/orion.jpg',
-      desc: 'A colourful cloud of gas and dust. New stars are often born deep inside.' },
+    { name: 'Star-forming region', img: '../../assets/star-pic/nebula/orion.jpg',
+      desc: 'A giant cloud of gas and dust, glowing in pink and blue. Gravity slowly pulls the gas into dense clumps until they grow hot enough to switch on as brand-new stars.' }, // TODO: supernova-remnant(カニ),dark nebula
     { name: 'Star Cluster', img: '../../assets/star-pic/cluster/palomar3.jpg',
       desc: 'A big group of stars that were born together and travel as a bunch.' },
     { name: 'Comet', img: '../../assets/star-pic/comet/ison.jpg',
@@ -87,7 +91,7 @@
     },
     objects: {
       q: 'Which one is a whole family of billions of stars?',
-      options: ['Galaxy', 'Comet', 'Planet'], answer: 'Galaxy',
+      options: ['Spiral Galaxy', 'Comet', 'Planet'], answer: 'Spiral Galaxy',
     },
     instruments: {
       q: 'Which tool blocks a star’s bright glare so we can spot faint planets beside it?',
