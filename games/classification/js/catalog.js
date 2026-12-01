@@ -31,7 +31,8 @@ const CL_TYPES = {
   galaxyIrr:  'Irregular Galaxy',
   exoplanet:  'Exoplanet',
   comet:      'Comet',
-  nebula:     'Star-forming region',
+  nebula:     'Star-forming region',   // HII regions, young stars being born
+  pnebula:    'Planetary Nebula',      // a dying star's blown-off shell
   cluster:    'Star Cluster',
   planet:     'Planet',
   star:       'Star',
@@ -48,6 +49,7 @@ const CL_INSTRUMENTS = {
   'hiciao+ao188':'HiCIAO + AO188',
   hiciao:       'HiCIAO',
   'ircs+ao188': 'IRCS + AO188',
+  'ircs+ao36':  'IRCS + AO36',
   ircs:         'IRCS',
   moircs:       'MOIRCS',
   focas:        'FOCAS',
@@ -105,15 +107,19 @@ const CL_CATALOG = [
   { id:'m42',          name:'Orion Nebula (M42)',                      band:'Optical',  type:'nebula', instr:'hsc' },
 
   // ── FOCAS (optical) ─────────────────────────────────────
-  { id:'c2013r1',      name:'Comet Lovejoy (C/2013 R1)',               band:'Optical',  type:'comet',  instr:'focas' },
+  { id:'c2013r1',      name:'Comet Lovejoy (C/2013 R1)',               band:'Optical',  type:'comet',   instr:'focas' },
+  { id:'m5',           name:'Globular Cluster M5',                     band:'Optical',  type:'cluster', instr:'focas' },
 
   // ── MOIRCS (infrared) ───────────────────────────────────
-  { id:'sh2-209',      name:'Star-forming Region Sh 2-209',            band:'Infrared', type:'nebula', instr:'moircs' },
+  { id:'sh2-209',      name:'Star-forming Region Sh 2-209',            band:'Infrared', type:'nebula',  instr:'moircs' },
+  { id:'hh211',        name:'Protostellar Jet HH 211',                 band:'Infrared', type:'nebula',  instr:'moircs' },
+  { id:'ngc7293',      name:'Helix Nebula (NGC 7293)',                 band:'Infrared', type:'pnebula', instr:'moircs' },
   { id:'ngc3521',      name:'Spiral Galaxy NGC 3521',                  band:'Infrared', type:'galaxyS', instr:'moircs' },
 
-  // ── IRCS / IRCS + AO188 (infrared) ──────────────────────
+  // ── IRCS / IRCS + AO (infrared) ─────────────────────────
   { id:'jupiter-ganymede', name:'Jupiter and Ganymede',               band:'Infrared', type:'planet', instr:'ircs+ao188' },
-  { id:'mars',         name:'Mars in Near-Infrared (IRCS)',            band:'Infrared', type:'planet', instr:'ircs' },
+  { id:'mars',         name:'Mars in Near-Infrared (IRCS)',            band:'Infrared', type:'planet',  instr:'ircs' },
+  { id:'m17-so1',      name:'Silhouette Young Stellar Object M17-SO1', band:'Infrared', type:'nebula',  instr:'ircs+ao36' },
 
   // ── HiCIAO / HiCIAO + AO188 (infrared) ──────────────────
   { id:'gj504b',       name:'Exoplanet GJ 504 b — "Second Jupiter"',   band:'Infrared', type:'exoplanet', instr:'hiciao+ao188' },
@@ -130,6 +136,7 @@ const CL_SHARED = {
   gj504b:         '../../assets/star-pic/exoplanet/gj504b.jpg',
   'super-jupiter':'../../assets/star-pic/exoplanet/super-jupiter.jpg',
   palomar3:       '../../assets/star-pic/cluster/palomar3.jpg',
+  m5:             '../../assets/star-pic/cluster/m5.jpg',
   c2012s1:        '../../assets/star-pic/comet/ison.jpg',
   ngc660:         '../../assets/star-pic/galaxy/ngc660.jpg',
   ngc4996:        '../../assets/star-pic/galaxy/ngc4996.jpg',
