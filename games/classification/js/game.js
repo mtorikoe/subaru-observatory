@@ -46,11 +46,12 @@
     return pick(pool);
   }
 
-  // Build the three questions for the current object
+  // Build the questions for the current object. The instrument question
+  // (Q3) is included only when the image has a listed instrument (o.instr);
+  // otherwise the round is just two questions — band + object type.
   function buildQuestions(o) {
-    const wrongType  = wrongTypeFor(o);
-    const wrongInstr = other(instrKeys, o.instr);
-    return [
+    const wrongType = wrongTypeFor(o);
+    const qs = [
       {
         prompt: 'Is this an optical or an infrared image?',
         correct: o.band,
@@ -63,13 +64,17 @@
         options: shuffle([CL_TYPES[o.type], CL_TYPES[wrongType]]),
         label: v => v,
       },
-      {
+    ];
+    if (o.instr) {
+      const wrongInstr = other(instrKeys, o.instr);
+      qs.push({
         prompt: 'Which instrument took this image?',
         correct: CL_INSTRUMENTS[o.instr],
         options: shuffle([CL_INSTRUMENTS[o.instr], CL_INSTRUMENTS[wrongInstr]]),
         label: v => v,
-      },
-    ];
+      });
+    }
+    return qs;
   }
 
   // Prefer an object the player has not yet collected
@@ -107,9 +112,9 @@
 
   function renderQuestion() {
     const q = questions[qIndex];
-    el('cl-step').textContent = `Question ${qIndex + 1} of 3`;
-    // progress dots
-    el('cl-dots').innerHTML = [0, 1, 2].map(i => {
+    el('cl-step').textContent = `Question ${qIndex + 1} of ${questions.length}`;
+    // progress dots — one per question (2 or 3)
+    el('cl-dots').innerHTML = questions.map((_, i) => {
       let cls = 'cl-dot';
       if (i < results.length) cls += results[i] ? ' good' : ' bad';
       else if (i === qIndex) cls += ' current';
@@ -147,7 +152,7 @@
     setTimeout(() => {
       qIndex++;
       locked = false;
-      if (qIndex < 3) renderQuestion();
+      if (qIndex < questions.length) renderQuestion();
       else finishRound();
     }, 1000);
   }
@@ -168,11 +173,11 @@
         <div class="cl-answers">
           ${answerRow('Image',      results[0], obj.band)}
           ${answerRow('Object',     results[1], CL_TYPES[obj.type])}
-          ${answerRow('Instrument', results[2], CL_INSTRUMENTS[obj.instr])}
+          ${obj.instr ? answerRow('Instrument', results[2], CL_INSTRUMENTS[obj.instr]) : ''}
         </div>
         ${allRight
           ? `<div class="cl-result-note">${awarded ? 'Added to your collection.' : 'Already in your collection.'}</div>`
-          : `<div class="cl-result-note">Get all three right to collect the picture.</div>`}
+          : `<div class="cl-result-note">Get them all right to collect the picture.</div>`}
         <div class="cl-result-btns">
           <button class="cl-btn ghost" type="button" onclick="CLGame.openCollection()">My Collection</button>
           <button class="cl-btn primary" type="button" onclick="CLGame.next()">Next picture ›</button>
@@ -241,7 +246,7 @@
           <div class="cl-details-facts">
             ${fact('Image', o.band)}
             ${fact('Object', CL_TYPES[o.type])}
-            ${fact('Instrument', CL_INSTRUMENTS[o.instr])}
+            ${o.instr ? fact('Instrument', CL_INSTRUMENTS[o.instr]) : ''}
           </div>
         </div>
       </div>`;

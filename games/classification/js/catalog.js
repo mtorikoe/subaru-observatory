@@ -32,7 +32,8 @@ const CL_TYPES = {
   exoplanet:  'Exoplanet',
   comet:      'Comet',
   nebula:     'Star-forming region',   // HII regions, young stars being born
-  pnebula:    'Planetary Nebula',      // a dying star's blown-off shell
+  pnebula:    'Planetary Nebula',      // a Sun-like star's gently blown-off shell
+  snr:        'Supernova remnant',     // wreckage of a giant star that exploded
   cluster:    'Star Cluster',
   planet:     'Planet',
   star:       'Star',
@@ -128,6 +129,11 @@ const CL_CATALOG = [
   { id:'fuori',        name:'FU Ori Outbursts',                        band:'Infrared', type:'star',      instr:'hiciao' },
   { id:'pds70',        name:'Giant Gap in Protoplanetary Disk of PDS 70', band:'Infrared', type:'disk',   instr:'hiciao' },
   { id:'hr4796',       name:'Dust Ring around HR 4796',                band:'Infrared', type:'disk',      instr:'hiciao' },
+
+  // ── Two-question rounds (no listed Subaru instrument) ───
+  // Omit `instr` to drop the instrument question: the round asks only
+  // the image (band) and the object type.
+  { id:'crab',         name:'Crab Nebula (M1)',                        band:'Optical',  type:'snr' },
 ];
 
 // Fill in the image path. Entries already in the shared library
@@ -137,6 +143,7 @@ const CL_SHARED = {
   'super-jupiter':'../../assets/star-pic/exoplanet/super-jupiter.jpg',
   palomar3:       '../../assets/star-pic/cluster/palomar3.jpg',
   m5:             '../../assets/star-pic/cluster/m5.jpg',
+  crab:           '../../assets/star-pic/nebula/crab-nebula.jpg',
   c2012s1:        '../../assets/star-pic/comet/ison.jpg',
   ngc660:         '../../assets/star-pic/galaxy/ngc660.jpg',
   ngc4996:        '../../assets/star-pic/galaxy/ngc4996.jpg',
