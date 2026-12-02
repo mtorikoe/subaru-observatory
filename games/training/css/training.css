@@ -153,6 +153,42 @@ a:focus-visible, button:focus-visible {
 }
 .t-takeaway b { color: var(--star); font-weight: 700; }
 
+/* ── Subie — the guide character + speech bubble (ふきだし) ── */
+.t-subie {
+  margin-top: 22px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.t-subie-fig {
+  flex: 0 0 auto; width: 84px;
+}
+.t-subie-fig img {
+  width: 84px; height: auto; display: block;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.5));
+}
+/* white, rounded speech bubble with a tail pointing toward Subie */
+.t-subie-bubble {
+  position: relative; flex: 1 1 auto; max-width: 60ch;
+  padding: 15px 18px; font-size: 16px; line-height: 1.6;
+  color: #2b3038;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(0,0,0,.42);
+}
+.t-subie-bubble b, .t-subie-bubble strong { color: #0f1b2d; font-weight: 700; }
+.t-subie-bubble::before {
+  content: ''; position: absolute; left: -7px; top: 22px;
+  width: 14px; height: 14px; transform: rotate(45deg);
+  background: #ffffff;
+  border-left: 1px solid rgba(0,0,0,.08);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  border-radius: 0 0 0 3px;
+}
+@media (max-width: 480px) {
+  .t-subie-fig { width: 60px; }
+  .t-subie-fig img { width: 60px; }
+}
+
 /* ── End-of-lesson check (one question) ──────────────────── */
 .t-quiz { margin-top: 34px; padding: 20px; }
 .t-quiz-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }

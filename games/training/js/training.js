@@ -48,11 +48,11 @@
     { name: 'Exoplanet', img: '../../assets/star-pic/exoplanet/super-jupiter.jpg',
       desc: 'A planet that circles a different star, far outside our Solar System.' },
     { name: 'Star-forming region', img: '../../assets/star-pic/nebula/orion.jpg',
-      desc: 'A giant cloud of gas and dust, glowing in pink and blue. Gravity slowly pulls the gas into dense clumps until they grow hot enough to switch on as brand-new stars.' }, // TODO: dark nebula
+      desc: 'A giant cloud of gas and dust, glowing in pink and blue. Gravity slowly pulls the gas into dense clumps until they grow hot enough to switch on as brand-new stars.' }, 
     { name: 'Planetary Nebula', img: '../../assets/star-pic/nebula/cats-eye.jpg',
-      desc: 'A glowing shell of gas puffed off by a dying star like the Sun. As the star runs out of fuel, it gently sheds its outer layers, which light up in bright colours around the tiny hot core left behind. (It has nothing to do with planets — early astronomers just thought the round glow looked like one.)' },
+      desc: 'A glowing shell of gas ejected by a dying star like the Sun. As the star runs out of fuel, it gently sheds its outer layers, which light up in bright colours around the tiny hot core left behind.' },
     { name: 'Supernova remnant', img: '../../assets/star-pic/nebula/crab-nebula.jpg',
-      desc: 'The wreckage of a giant star that ended its life in a huge explosion — a supernova. The blast throws the star’s outer layers across space at enormous speed, leaving a tangled, glowing web of gas that keeps spreading for thousands of years.' },
+      desc: 'the structure resulting from the explosion of a star in a huge explosion — a supernova. The blast throws the star’s outer layers across space at enormous speed, glowing web of gas that keeps spreading.' },
     { name: 'Star Cluster', img: '../../assets/star-pic/cluster/palomar3.jpg',
       desc: 'A big group of stars that were born together and travel as a bunch.' },
     { name: 'Comet', img: '../../assets/star-pic/comet/ison.jpg',
@@ -190,6 +190,13 @@
     lightCard('optical', LIGHT.optical) + lightCard('infrared', LIGHT.infrared);
   document.getElementById('t-objects').innerHTML = OBJECTS.map(objectCard).join('');
   document.getElementById('t-insts').innerHTML = INSTRUMENTS.map(instrumentRow).join('');
+
+  // Slot Subie's HSC note directly under the HSC card. HSC is the first
+  // instrument rendered, so we place the bubble after the first .t-inst.
+  const insts = document.getElementById('t-insts');
+  const subieHsc = document.getElementById('t-subie-hsc');
+  const firstInst = insts && insts.querySelector('.t-inst');
+  if (subieHsc && firstInst) firstInst.insertAdjacentElement('afterend', subieHsc);
 
   mountQuiz('t-quiz-light', QUIZ.light);
   mountQuiz('t-quiz-objects', QUIZ.objects);
