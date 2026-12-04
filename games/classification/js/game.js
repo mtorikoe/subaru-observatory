@@ -4,8 +4,8 @@
    Flow (per round):
      • A random object image fills the screen.
      • Three two-choice questions, one at a time:
-         Q1  Optical or Infrared?        (band)
-         Q2  What kind of object?        (type)   correct + 1 random wrong
+         Q1  What kind of object?        (type)   correct + 1 random wrong
+         Q2  Optical or Infrared?        (band)
          Q3  Which instrument took it?   (instr)  correct + 1 random wrong
      • Get all three right → the picture is awarded to the collection.
    Depends on: catalog.js (CL_*), collection.js (window.SubaruCollection).
@@ -53,15 +53,15 @@
     const wrongType = wrongTypeFor(o);
     const qs = [
       {
-        prompt: 'Is this an optical or an infrared image?',
-        correct: o.band,
-        options: shuffle([o.band, other(CL_BANDS, o.band)]),
-        label: v => v,
-      },
-      {
         prompt: 'What kind of object is this?',
         correct: CL_TYPES[o.type],
         options: shuffle([CL_TYPES[o.type], CL_TYPES[wrongType]]),
+        label: v => v,
+      },
+      {
+        prompt: 'Is this an optical or an infrared image?',
+        correct: o.band,
+        options: shuffle([o.band, other(CL_BANDS, o.band)]),
         label: v => v,
       },
     ];
@@ -197,8 +197,8 @@
         <div class="cl-result-head">${allRight ? 'Correct — picture collected!' : 'Not quite'}</div>
         <div class="cl-result-name">${obj.name}</div>
         <div class="cl-answers">
-          ${answerRow('Image',      results[0], obj.band)}
-          ${answerRow('Object',     results[1], CL_TYPES[obj.type])}
+          ${answerRow('Object',     results[0], CL_TYPES[obj.type])}
+          ${answerRow('Image',      results[1], obj.band)}
           ${obj.instr ? answerRow('Instrument', results[2], CL_INSTRUMENTS[obj.instr]) : ''}
         </div>
         ${allRight
