@@ -15,10 +15,13 @@
    plus ONE random wrong value pulled from the pools below, so
    adding categories here needs no engine change.
 
-   img: path to the background photo. Files live in img/<id>.jpg
-   (mid-resolution from the Subaru Gallery). A few already exist
-   in the shared /assets/star-pic library and are reused from
-   there. Missing files degrade gracefully — the round is skipped.
+   img: path to the background photo. Every picture lives in the
+   shared /assets/star-pic/<group>/<id>.jpg library so it is
+   reachable from any page and grouped by object family. The group
+   is derived from each entry's `type` (see CL_TYPE_GROUP below), so
+   adding an entry needs no path — just drop <id>.jpg in the matching
+   group folder. Missing files degrade gracefully — the round is
+   skipped.
    ============================================================ */
 
 // Canonical labels (also the pools for random wrong answers)
@@ -26,6 +29,7 @@ const CL_BANDS = ['Optical', 'Infrared'];
 
 const CL_TYPES = {
   galaxy:     'Galaxy',            // generic — field/survey images & mixed pairs
+  // TODO: interactivng
   galaxyE:    'Elliptical Galaxy',
   galaxyS:    'Spiral Galaxy',
   galaxyIrr:  'Irregular Galaxy',
@@ -97,15 +101,16 @@ const CL_CATALOG = [
   { id:'ngc521',       name:'Spiral Galaxy NGC 521',                   band:'Optical',  type:'galaxyS',   instr:'hsc' },
   { id:'ngc3312-3314', name:'Jellyfish Galaxies NGC 3312 & NGC 3314',  band:'Optical',  type:'galaxyS',   instr:'hsc' },
   { id:'ngc4631-4656', name:'Whale Galaxy (NGC 4631) & Hockey Stick',  band:'Optical',  type:'galaxyS',   instr:'hsc' },
-  { id:'jo204',        name:'Jellyfish Galaxy JO204',                  band:'Optical',  type:'galaxyS',   instr:'hsc' },
+  // { id:'jo204',        name:'Jellyfish Galaxy JO204',                  band:'Optical',  type:'galaxyS',   instr:'hsc' },
   { id:'ugc9326-9327', name:'Jellyfish Galaxy UGC 9326 & UGC 9327',    band:'Optical',  type:'galaxyS',   instr:'hsc' },
   { id:'ngc6822',      name:'Irregular Galaxy NGC 6822',               band:'Optical',  type:'galaxyIrr', instr:'hsc' },
-  { id:'kkr25',        name:'Dwarf Galaxy KKR 25',                     band:'Optical',  type:'galaxyIrr', instr:'hsc' },
+  // { id:'kkr25',        name:'Dwarf Galaxy KKR 25',                     band:'Optical',  type:'galaxyIrr', instr:'hsc' },
 
   // ── HSC — other object types (optical) ──────────────────
   { id:'palomar3',     name:'Globular Cluster Palomar 3',              band:'Optical',  type:'cluster',instr:'hsc' },
   { id:'c2012s1',      name:'Comet ISON (C/2012 S1)',                  band:'Optical',  type:'comet',  instr:'hsc' },
   { id:'m42',          name:'Orion Nebula (M42)',                      band:'Optical',  type:'nebula', instr:'hsc' },
+  // TODO: infrarerd m42
 
   // ── FOCAS (optical) ─────────────────────────────────────
   { id:'c2013r1',      name:'Comet Lovejoy (C/2013 R1)',               band:'Optical',  type:'comet',   instr:'focas' },
@@ -124,8 +129,8 @@ const CL_CATALOG = [
 
   // ── HiCIAO / HiCIAO + AO188 (infrared) ──────────────────
   { id:'gj504b',       name:'Exoplanet GJ 504 b — "Second Jupiter"',   band:'Infrared', type:'exoplanet', instr:'hiciao+ao188' },
-  { id:'super-jupiter',name:'"Super-Jupiter" around Kappa Andromedae', band:'Infrared', type:'exoplanet', instr:'hiciao' },
-  { id:'hatp7',        name:'Stellar Companion of HAT-P-7',            band:'Infrared', type:'star',      instr:'hiciao' },
+  { id:'super-jupiter',name:'"Super-Jupiter" around Kappa Andromedae', band:'Infrared', type:'exoplanet', instr:'hiciao+ao188' },
+  { id:'hatp7',        name:'Stellar Companion of HAT-P-7',            band:'Infrared', type:'star',      instr:'hiciao' }, //TODO: remove
   { id:'fuori',        name:'FU Ori Outbursts',                        band:'Infrared', type:'star',      instr:'hiciao' },
   { id:'pds70',        name:'Giant Gap in Protoplanetary Disk of PDS 70', band:'Infrared', type:'disk',   instr:'hiciao' },
   { id:'hr4796',       name:'Dust Ring around HR 4796',                band:'Infrared', type:'disk',      instr:'hiciao' },
@@ -136,23 +141,41 @@ const CL_CATALOG = [
   { id:'crab',         name:'Crab Nebula (M1)',                        band:'Optical',  type:'snr' },
 ];
 
-// Fill in the image path. Entries already in the shared library
-// point there; everything else resolves to this game's img folder.
-const CL_SHARED = {
-  gj504b:         '../../assets/star-pic/exoplanet/gj504b.jpg',
-  'super-jupiter':'../../assets/star-pic/exoplanet/super-jupiter.jpg',
-  palomar3:       '../../assets/star-pic/cluster/palomar3.jpg',
-  m5:             '../../assets/star-pic/cluster/m5.jpg',
-  crab:           '../../assets/star-pic/nebula/crab-nebula.jpg',
-  c2012s1:        '../../assets/star-pic/comet/ison.jpg',
-  ngc660:         '../../assets/star-pic/galaxy/ngc660.jpg',
-  ngc4996:        '../../assets/star-pic/galaxy/ngc4996.jpg',
-  'ngc5257-5258': '../../assets/star-pic/galaxy/ngc5257.jpg',
-  'sh2-209':      '../../assets/star-pic/nebula/sh2-209.jpg',
-  pds70:          '../../assets/star-pic/protoplanetary-disk/pds70.jpg',
-  hr4796:         '../../assets/star-pic/protoplanetary-disk/hr4796.jpg',
-  mars:           '../../assets/star-pic/solar-system/mars.jpg',
-  'jupiter-ganymede':'../../assets/star-pic/solar-system/jupiter-ganymede.jpg',
-  m42:            '../../assets/star-pic/nebula/orion.jpg',
+/* ── Image resolution ───────────────────────────────────────
+   Pictures are organised by object family in the shared library:
+     ../../assets/star-pic/<group>/<id>.jpg
+   The group is looked up from each entry's `type`. A handful of
+   files were added to the library under a different name (before
+   this game existed); those are listed in CL_IMG_OVERRIDES and win.
+*/
+const CL_STAR_PIC = '../../assets/star-pic';
+
+// type key → shared-library group folder
+const CL_TYPE_GROUP = {
+  galaxy:    'galaxy',
+  galaxyE:   'galaxy',
+  galaxyS:   'galaxy',
+  galaxyIrr: 'galaxy',
+  exoplanet: 'exoplanet',
+  comet:     'comet',
+  nebula:    'nebula',
+  pnebula:   'nebula',
+  snr:       'nebula',
+  cluster:   'cluster',
+  planet:    'solar-system',
+  star:      'star',
+  disk:      'protoplanetary-disk',
 };
-CL_CATALOG.forEach(o => { o.img = CL_SHARED[o.id] || `img/${o.id}.jpg`; });
+
+// Entries whose library file is named differently from their id.
+const CL_IMG_OVERRIDES = {
+  c2012s1:        'comet/ison.jpg',
+  crab:           'nebula/crab-nebula.jpg',
+  'ngc5257-5258': 'galaxy/ngc5257.jpg',
+  m42:            'nebula/orion.jpg',
+};
+
+CL_CATALOG.forEach(o => {
+  const rel = CL_IMG_OVERRIDES[o.id] || `${CL_TYPE_GROUP[o.type]}/${o.id}.jpg`;
+  o.img = `${CL_STAR_PIC}/${rel}`;
+});

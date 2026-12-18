@@ -2,7 +2,6 @@
    training.js — content + rendering for Space Training.
 
    All pictures are reused from elsewhere in the site:
-     ../classification/img/*        (Classification backgrounds)
      ../../assets/star-pic/*        (shared object library)
      ../../assets/instruments/*     (instrument photographs)
    Edit the three data blocks below to change the lesson text or
@@ -19,7 +18,7 @@
       body: 'Optical light is ordinary light, the colours you already know from a rainbow. An optical photo shows the sky the way you would see it if your eyes were as powerful as a telescope.',
       instruments: ['HSC', 'FOCAS'],
       photos: [
-        { src: '../classification/img/m82.jpg', cap: 'Starburst Galaxy M82' },
+        { src: '../../assets/star-pic/galaxy/m82.jpg', cap: 'Starburst Galaxy M82' },
         { src: '../../assets/star-pic/nebula/orion.jpg', cap: 'The Orion Nebula' },
       ],
     },
@@ -39,11 +38,11 @@
   const OBJECTS = [
     { name: 'Spiral Galaxy', img: '../../assets/star-pic/galaxy/m51.jpg',
       desc: 'A flat, spinning disk of billions of stars with bright arms that curl out from a glowing centre, like a pinwheel. New stars are born along the arms. Our own Milky Way is a spiral galaxy.' },
-    { name: 'Elliptical Galaxy', img: '../classification/img/ngc7458.jpg',
+    { name: 'Elliptical Galaxy', img: '../../assets/star-pic/galaxy/ngc7458.jpg',
       desc: 'A smooth, rounded galaxy shaped like a ball or an egg, with no arms. It is packed with old, reddish stars and has used up almost all of its gas, so very few new stars are being born.' },
-    { name: 'Irregular Galaxy', img: '../classification/img/ngc6822.jpg',
+    { name: 'Irregular Galaxy', img: '../../assets/star-pic/galaxy/ngc6822.jpg',
       desc: 'A galaxy with no neat shape at all. Its stars and glowing clouds of gas are scattered in a lumpy, uneven blob, often because the pull of a passing galaxy has tugged it out of shape.' },
-    { name: 'Star', img: '../classification/img/hatp7.jpg',
+    { name: 'Star', img: '../../assets/star-pic/star/hatp7.jpg',
       desc: 'A giant ball of hot, glowing gas, just like our Sun but much farther away.' },
     { name: 'Exoplanet', img: '../../assets/star-pic/exoplanet/super-jupiter.jpg',
       desc: 'A planet that circles a different star, far outside our Solar System.' },
@@ -68,11 +67,11 @@
     { name: 'HSC', full: 'Hyper Suprime-Cam', band: 'optical',
       img: '../../assets/instruments/hsc.jpg',
       desc: 'A giant optical camera with a very wide view. In a single shot it can photograph whole galaxies and large patches of sky.',
-      eg: { src: '../classification/img/m82.jpg', cap: 'Galaxy M82' } },
+      eg: { src: '../../assets/star-pic/galaxy/m82.jpg', cap: 'Galaxy M82' } },
     { name: 'FOCAS', full: 'Faint Object Camera & Spectrograph', band: 'optical',
       img: '../../assets/instruments/focus.jpg',
       desc: 'An optical camera that can also split light into a rainbow, so it can study faint objects like comets.',
-      eg: { src: '../classification/img/c2013r1.jpg', cap: 'Comet Lovejoy' } },
+      eg: { src: '../../assets/star-pic/comet/c2013r1.jpg', cap: 'Comet Lovejoy' } },
     { name: 'MOIRCS', full: 'Multi-Object Infrared Camera & Spectrograph', band: 'infrared',
       img: '../../assets/instruments/moircs.jpg',
       desc: 'An infrared camera that sees heat light. It peeks through dust to find hidden stars and distant galaxies.',
