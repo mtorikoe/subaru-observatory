@@ -28,8 +28,7 @@ const CL_TYPES = {
   galaxy:     'Galaxy',
   exoplanet:  'Exoplanet',
   comet:      'Comet',
-  nebula:     'Nebula',
-  cluster:    'Star Cluster',
+  nebula:     'Star-forming region',
   planet:     'Planet',
   star:       'Star',
   disk:       'Protoplanetary Disk',
@@ -43,6 +42,7 @@ const CL_INSTRUMENTS = {
   ircs:         'IRCS',
   moircs:       'MOIRCS',
   focas:        'FOCAS',
+  'scexao+charis':'SCExAO + CHARIS',
 };
 
 /* Each item:
@@ -85,13 +85,14 @@ const CL_CATALOG = [
   { id:'ngc4631-4656', name:'Whale Galaxy (NGC 4631) & Hockey Stick',  band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'jo204',        name:'Jellyfish Galaxy JO204',                  band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'ugc9326-9327', name:'Jellyfish Galaxy UGC 9326 & UGC 9327',    band:'Optical',  type:'galaxy', instr:'hsc' },
+  { id:'tadpole',      name:'Tadpole Galaxy (interacting)',            band:'Optical',  type:'galaxy', instr:'hsc' },
+  { id:'arp142',       name:'Penguin & Egg Galaxies (Arp 142)',        band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'ngc6822',      name:'Irregular Galaxy NGC 6822',               band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'kkr25',        name:'Dwarf Galaxy KKR 25',                     band:'Optical',  type:'galaxy', instr:'hsc' },
 
   // ── HSC — other object types (optical) ──────────────────
-  { id:'palomar3',     name:'Globular Cluster Palomar 3',              band:'Optical',  type:'cluster',instr:'hsc' },
   { id:'c2012s1',      name:'Comet ISON (C/2012 S1)',                  band:'Optical',  type:'comet',  instr:'hsc' },
-  { id:'m42',          name:'Orion Nebula (M42)',                      band:'Optical',  type:'nebula', instr:'hsc' },
+  { id:'m42',          name:'Orion Nebula (M42) — optical',            band:'Optical',  type:'nebula', instr:'hsc' },
 
   // ── FOCAS (optical) ─────────────────────────────────────
   { id:'c2013r1',      name:'Comet Lovejoy (C/2013 R1)',               band:'Optical',  type:'comet',  instr:'focas' },
@@ -99,18 +100,24 @@ const CL_CATALOG = [
   // ── MOIRCS (infrared) ───────────────────────────────────
   { id:'sh2-209',      name:'Star-forming Region Sh 2-209',            band:'Infrared', type:'nebula', instr:'moircs' },
   { id:'ngc3521',      name:'Spiral Galaxy NGC 3521',                  band:'Infrared', type:'galaxy', instr:'moircs' },
+  // M42's infrared counterpart (pairs with the optical HSC M42 above).
+  { id:'m42-moircs',   name:'Orion Nebula (M42) — infrared',           band:'Infrared', type:'nebula', instr:'moircs' },
 
   // ── IRCS / IRCS + AO188 (infrared) ──────────────────────
-  { id:'jupiter-ganymede', name:'Jupiter and Ganymede',               band:'Infrared', type:'planet', instr:'ircs+ao188' },
+  { id:'jupiter-ganymede', name:'Jupiter and Ganymede',               band:'Infrared', type:'planet', instr:'ircs' },
   { id:'mars',         name:'Mars in Near-Infrared (IRCS)',            band:'Infrared', type:'planet', instr:'ircs' },
 
   // ── HiCIAO / HiCIAO + AO188 (infrared) ──────────────────
-  { id:'gj504b',       name:'Exoplanet GJ 504 b — "Second Jupiter"',   band:'Infrared', type:'exoplanet', instr:'hiciao+ao188' },
+  { id:'gj504b',       name:'Exoplanet GJ 504 b — "Second Jupiter"',   band:'Infrared', type:'exoplanet', instr:'hiciao' },
   { id:'super-jupiter',name:'"Super-Jupiter" around Kappa Andromedae', band:'Infrared', type:'exoplanet', instr:'hiciao' },
   { id:'hatp7',        name:'Stellar Companion of HAT-P-7',            band:'Infrared', type:'star',      instr:'hiciao' },
   { id:'fuori',        name:'FU Ori Outbursts',                        band:'Infrared', type:'star',      instr:'hiciao' },
   { id:'pds70',        name:'Giant Gap in Protoplanetary Disk of PDS 70', band:'Infrared', type:'disk',   instr:'hiciao' },
   { id:'hr4796',       name:'Dust Ring around HR 4796',                band:'Infrared', type:'disk',      instr:'hiciao' },
+
+  // ── SCExAO + CHARIS (infrared) ──────────────────────────
+  { id:'hip99770b',    name:'Exoplanet HIP 99770 b',                   band:'Infrared', type:'exoplanet', instr:'scexao+charis' },
+  { id:'ab-aur',       name:'Forming Planet AB Aurigae b',             band:'Infrared', type:'exoplanet', instr:'scexao+charis' },
 ];
 
 // Fill in the image path. Entries already in the shared library
@@ -118,16 +125,20 @@ const CL_CATALOG = [
 const CL_SHARED = {
   gj504b:         '../../assets/star-pic/exoplanet/gj504b.jpg',
   'super-jupiter':'../../assets/star-pic/exoplanet/super-jupiter.jpg',
-  palomar3:       '../../assets/star-pic/cluster/palomar3.jpg',
+  hip99770b:      '../../assets/star-pic/exoplanet/hip99770b.jpg',
+  'ab-aur':       '../../assets/star-pic/protoplanetary-disk/ab-aur.jpg',
   c2012s1:        '../../assets/star-pic/comet/ison.jpg',
   ngc660:         '../../assets/star-pic/galaxy/ngc660.jpg',
   ngc4996:        '../../assets/star-pic/galaxy/ngc4996.jpg',
   'ngc5257-5258': '../../assets/star-pic/galaxy/ngc5257.jpg',
+  tadpole:        '../../assets/star-pic/galaxy/tadpole.jpg',
+  arp142:         '../../assets/star-pic/galaxy/arp142.png',
   'sh2-209':      '../../assets/star-pic/nebula/sh2-209.jpg',
   pds70:          '../../assets/star-pic/protoplanetary-disk/pds70.jpg',
   hr4796:         '../../assets/star-pic/protoplanetary-disk/hr4796.jpg',
   mars:           '../../assets/star-pic/solar-system/mars.jpg',
   'jupiter-ganymede':'../../assets/star-pic/solar-system/jupiter-ganymede.jpg',
   m42:            '../../assets/star-pic/nebula/orion.jpg',
+  'm42-moircs':   '../../assets/star-pic/nebula/m42_moircs.jpeg',
 };
 CL_CATALOG.forEach(o => { o.img = CL_SHARED[o.id] || `img/${o.id}.jpg`; });
