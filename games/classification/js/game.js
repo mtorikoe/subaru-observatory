@@ -36,15 +36,15 @@
     const wrongInstr = other(instrKeys, o.instr);
     return [
       {
-        prompt: 'Is this an optical or an infrared image?',
-        correct: o.band,
-        options: shuffle([o.band, other(CL_BANDS, o.band)]),
-        label: v => v,
-      },
-      {
         prompt: 'What kind of object is this?',
         correct: CL_TYPES[o.type],
         options: shuffle([CL_TYPES[o.type], CL_TYPES[wrongType]]),
+        label: v => v,
+      },
+      {
+        prompt: 'Is this an optical or an infrared image?',
+        correct: o.band,
+        options: shuffle([o.band, other(CL_BANDS, o.band)]),
         label: v => v,
       },
       {
@@ -150,8 +150,8 @@
         <div class="cl-result-head">${allRight ? 'Correct — picture collected!' : 'Not quite'}</div>
         <div class="cl-result-name">${obj.name}</div>
         <div class="cl-answers">
-          ${answerRow('Image',      results[0], obj.band)}
-          ${answerRow('Object',     results[1], CL_TYPES[obj.type])}
+          ${answerRow('Object',     results[0], CL_TYPES[obj.type])}
+          ${answerRow('Image',      results[1], obj.band)}
           ${answerRow('Instrument', results[2], CL_INSTRUMENTS[obj.instr])}
         </div>
         ${allRight
