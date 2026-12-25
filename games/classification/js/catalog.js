@@ -31,8 +31,19 @@ const CL_TYPES = {
   nebula:     'Star-forming region',
   planet:     'Planet',
   star:       'Star',
-  disk:       'Protoplanetary Disk',
+  disk:       'Protoplanetary Disk', // TODO: remove 
 };
+
+// TODO: infrared camera(ex IRCS) or visible camera(ex HSC)
+// change the content of Q3 to the one above
+
+// TODO: remove Deep Imaging of the COSMOS Field
+// TODO: remove Dwarf Galaxy KKR 25
+// TODO: 
+// TODO: remove Jellyfish Galaxy JO204
+// TODO: remove Jellyfish Galaxies NGC 3312 & NGC 3314
+// TODO: convert AB aurigae to diff pic
+// TODO: remove bottom four pics
 
 const CL_INSTRUMENTS = {
   hsc:          'HSC',
@@ -73,7 +84,7 @@ const CL_CATALOG = [
   { id:'ngc958',       name:'Spiral Galaxy NGC 958',                   band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'ngc748',       name:'Spiral Galaxy NGC 748',                   band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'ngc4030',      name:'Spiral Galaxy NGC 4030',                  band:'Optical',  type:'galaxy', instr:'hsc' },
-  { id:'cosmos',       name:'Deep Imaging of the COSMOS Field',        band:'Optical',  type:'galaxy', instr:'hsc' },
+  { id:'cosmos',       name:'Deep Imaging of the COSMOS Field',        band:'Optical',  type:'galaxy', instr:'hsc' }, // TODO: remove
   { id:'sdssj0232',    name:'SDSS J0232.8-0323',                       band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'ngc474',       name:'Interacting Galaxy NGC 474',              band:'Optical',  type:'galaxy', instr:'hsc' },
   { id:'ngc5257-5258', name:'Interacting Galaxies NGC 5257 & NGC 5258',band:'Optical',  type:'galaxy', instr:'hsc' },
